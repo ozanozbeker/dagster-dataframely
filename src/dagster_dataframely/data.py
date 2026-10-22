@@ -219,7 +219,7 @@ class ParquetIOManager(dg.ConfigurableIOManager, dg.UPathIOManager):
 
     base_dir: str
     # A `ClassVar`, or pydantic raises on a field without an annotation.
-    extension: ClassVar[str] = ".parquet"  # pyrefly: ignore[bad-override]
+    extension: ClassVar[str] = ".parquet"  # ty: ignore[invalid-attribute-override]
 
     @override
     def setup_for_execution(self, context: dg.InitResourceContext) -> None:

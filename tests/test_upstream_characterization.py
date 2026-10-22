@@ -499,7 +499,7 @@ class TestDagster:
 
         @dg.asset(name="mismatch")
         def mismatch() -> pl.DataFrame:
-            return pl.LazyFrame({"order_id": ["ORD-1"]})  # pyrefly: ignore[bad-return]
+            return pl.LazyFrame({"order_id": ["ORD-1"]})  # ty: ignore[invalid-return-type]
 
         with pytest.raises(dg.DagsterTypeCheckDidNotPass) as raised:
             dg.materialize(
@@ -527,7 +527,7 @@ class TestDagster:
             loaded.update({name: type(frame) for name, frame in frames.items()})
             yield dg.AssetCheckResult(asset_key="refunds", check_name="c", passed=True)
 
-        checks.__signature__ = inspect.Signature([  # pyrefly: ignore[missing-attribute]
+        checks.__signature__ = inspect.Signature([  # ty: ignore[unresolved-attribute]
             inspect.Parameter(
                 "context",
                 inspect.Parameter.POSITIONAL_OR_KEYWORD,
@@ -830,9 +830,9 @@ class TestPrivateDagsterApis:
     def test_dagster_still_reads_the_context_parameter_off_the_first_name_alone(self):
         """`is_context_provided` reads only the first parameter's name, and `dd.asset` calls it to check whether the decorated function declares `context`."""
 
-        def declared(context: dg.AssetExecutionContext, raw: str) -> str: ...
+        def declared(context: dg.AssetExecutionContext, raw: str) -> None: ...
 
-        def bare(raw: str) -> str: ...
+        def bare(raw: str) -> None: ...
 
         assert is_context_provided(
             list(inspect.signature(declared).parameters.values())

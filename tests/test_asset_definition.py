@@ -993,7 +993,7 @@ class TestDefinitionTimeErrors:
             orders: dy.LazyFrame[OrdersSchema]
 
         with pytest.raises(CollectionNotSupportedError) as raised:
-            dd.asset(OrderBook)  # pyrefly: ignore[bad-argument-type]
+            dd.asset(OrderBook)  # ty: ignore[invalid-argument-type]
 
         assert "OrderBook" in str(raised.value)
         assert "then pass them to `dd.build_collection_checks`" in str(raised.value)
@@ -1002,7 +1002,7 @@ class TestDefinitionTimeErrors:
         """Only `dy.Collection` has a guard, because it is the one plausible wrong argument."""
         with pytest.raises(Exception) as raised:  # noqa: PT011 - breadth is the point
 
-            @dd.asset(42)  # pyrefly: ignore[bad-argument-type]
+            @dd.asset(42)  # ty: ignore[invalid-argument-type]
             def nonsense() -> pl.DataFrame:
                 return pl.DataFrame()
 

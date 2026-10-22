@@ -175,7 +175,7 @@ class TestWithoutFilter:
         )
 
         assert _ids(_table(yielded)) == {"A"}
-        assert len(_table(yielded)) == 2  # pyrefly: ignore[bad-argument-type]
+        assert len(_table(yielded)) == 2  # ty: ignore[invalid-argument-type]
         assert _failed(yielded) == {"dy_rule__primary_key": dg.AssetCheckSeverity.WARN}
 
 

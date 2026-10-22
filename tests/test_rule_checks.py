@@ -85,8 +85,8 @@ class TestDefinition:
     def test_the_checks_are_the_specs_asset_check_specs_returns(
         self, settings: dict[str, str]
     ):
-        checks = dd.build_rule_checks(EventsSchema, asset="events", **settings)  # pyrefly: ignore[bad-argument-type]
-        specs = build_asset_check_specs(EventsSchema, asset="events", **settings)  # pyrefly: ignore[bad-argument-type]
+        checks = dd.build_rule_checks(EventsSchema, asset="events", **settings)  # ty: ignore[invalid-argument-type]
+        specs = build_asset_check_specs(EventsSchema, asset="events", **settings)  # ty: ignore[invalid-argument-type]
 
         assert [spec.key for spec in checks.check_specs] == [spec.key for spec in specs]
 
@@ -155,7 +155,7 @@ class TestRun:
     def test_the_run_yields_a_result_for_exactly_the_specs(
         self, tmp_path: Path, settings: dict[str, str]
     ):
-        checks = dd.build_rule_checks(EventsSchema, asset=KEY, **settings)  # pyrefly: ignore[bad-argument-type]
+        checks = dd.build_rule_checks(EventsSchema, asset=KEY, **settings)  # ty: ignore[invalid-argument-type]
 
         result = run(checks, lake(tmp_path, CLEAN))
 

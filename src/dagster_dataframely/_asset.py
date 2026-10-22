@@ -241,7 +241,7 @@ def asset(  # noqa: PLR0913 - forwards `@dg.asset`'s parameters  # numpydoc igno
     }
 
     def decorate(fn: DecoratedFn) -> dg.AssetsDefinition:
-        asset_name: str = name or fn.__name__
+        asset_name: str = name or fn.__name__  # ty: ignore[unresolved-attribute]
         prefix: list[str] = []
         if key_prefix is not None:
             prefix = [key_prefix] if isinstance(key_prefix, str) else list(key_prefix)
@@ -292,7 +292,7 @@ def asset(  # noqa: PLR0913 - forwards `@dg.asset`'s parameters  # numpydoc igno
                 and parameters[0].kind is inspect.Parameter.POSITIONAL_ONLY
                 else inspect.Parameter.POSITIONAL_OR_KEYWORD
             )
-            compute.__signature__ = inspect.Signature(  # pyrefly: ignore[missing-attribute]
+            compute.__signature__ = inspect.Signature(  # ty: ignore[unresolved-attribute]
                 [
                     inspect.Parameter(
                         "context", leading, annotation=dg.AssetExecutionContext

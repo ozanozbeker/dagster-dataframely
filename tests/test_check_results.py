@@ -60,7 +60,7 @@ def _results(
             OrdersSchema,
             frame,
             asset_key=KEY,
-            **settings,  # pyrefly: ignore[bad-argument-type]
+            **settings,  # ty: ignore[invalid-argument-type]
         )
     )
 

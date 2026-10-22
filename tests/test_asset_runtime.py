@@ -114,7 +114,7 @@ class TestReturnAnnotation:
         def fn():
             return clean_orders().lazy() if lazy else clean_orders()
 
-        # Set at runtime, because pyrefly reports `bad-return` on either mismatch written in the source.
+        # Set at runtime, because ty reports `invalid-return-type` on either mismatch written in the source.
         fn.__annotations__ = {"return": annotation}
         asset = dd.asset(OrdersSchema, name="orders")(fn)
 
@@ -134,7 +134,7 @@ class TestContextParameter:
 
         @dd.asset(OrdersSchema, name="orders", partitions_def=_DAYS)
         # Unannotated, the only form that works with `from __future__ import annotations` in the user's module.
-        def orders(context) -> pl.DataFrame:  # pyrefly: ignore[implicit-any-parameter]
+        def orders(context) -> pl.DataFrame:
             seen["partition"] = context.partition_key
             return clean_orders()
 

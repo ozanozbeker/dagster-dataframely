@@ -157,7 +157,7 @@ class TestNotACall:
             dd.testing.DirectInvocationResult.from_invocation(plain())
 
     def test_a_second_materialization_raises(self):
-        events = list(_orders(clean_orders())(dg.build_asset_context()))  # pyrefly: ignore[bad-argument-type]
+        events = list(_orders(clean_orders())(dg.build_asset_context()))  # ty: ignore[invalid-argument-type]
 
         with pytest.raises(TypeError, match="a second `MaterializeResult`"):
             dd.testing.DirectInvocationResult.from_invocation([*events, events[0]])

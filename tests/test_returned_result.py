@@ -232,7 +232,7 @@ _REJECTED_RETURNS = [
 
 def _orders_asset(fn: Callable[[], object]) -> dg.AssetsDefinition:
     """Declare `fn` as the `orders` asset, because the `'orders' returned a` messages above contain its name."""
-    return dd.asset(OrdersSchema, name="orders")(fn)  # pyrefly: ignore[bad-argument-type]
+    return dd.asset(OrdersSchema, name="orders")(fn)  # ty: ignore[invalid-argument-type]
 
 
 class TestErrors:

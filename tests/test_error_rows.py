@@ -1267,7 +1267,7 @@ class TestReservedKey:
 
         with pytest.raises(ErrorRowsKeyCollisionError):
             validate_error_rows_key(
-                _Location(asset.key, defs.get_repository_def()),  # pyrefly: ignore[bad-argument-type]
+                _Location(asset.key, defs.get_repository_def()),  # ty: ignore[invalid-argument-type]
                 _ERROR_ROWS_KEY,
             )
 
@@ -1278,12 +1278,12 @@ class TestReservedKey:
         location = _Location(asset.key, defs.get_repository_def())
 
         validate_error_rows_key(
-            location,  # pyrefly: ignore[bad-argument-type]
+            location,  # ty: ignore[invalid-argument-type]
             dg.AssetKey(_AUDIT_KEY),
         )
         with pytest.raises(ErrorRowsKeyCollisionError):
             validate_error_rows_key(
-                location,  # pyrefly: ignore[bad-argument-type]
+                location,  # ty: ignore[invalid-argument-type]
                 _ERROR_ROWS_KEY,
             )
 
@@ -1296,7 +1296,7 @@ class TestReservedKey:
         repository = defs.get_repository_def()
 
         validate_error_rows_key(
-            _Location(asset.key, repository),  # pyrefly: ignore[bad-argument-type]
+            _Location(asset.key, repository),  # ty: ignore[invalid-argument-type]
             _ERROR_ROWS_KEY,
         )
 

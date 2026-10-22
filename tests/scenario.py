@@ -73,7 +73,7 @@ Yielded = list[dg.MaterializeResult[pl.DataFrame] | dg.AssetCheckResult]
 
 def events(asset: dg.AssetsDefinition, *args: object) -> Yielded:
     """Call the asset and consume the events it yields."""
-    return list(asset(*args))  # pyrefly: ignore[bad-argument-type]
+    return list(asset(*args))  # ty: ignore[invalid-argument-type]
 
 
 def results(yielded: Yielded) -> dict[dg.AssetKey, dg.MaterializeResult[pl.DataFrame]]:
@@ -146,14 +146,14 @@ def invoke_stream_results(
     ) -> Iterator[dg.MaterializeResult[pl.DataFrame] | dg.AssetCheckResult]:
         yield from dd.wiring.stream_results(
             schema,
-            returned,  # pyrefly: ignore[bad-argument-type]
+            returned,  # ty: ignore[invalid-argument-type]
             context=context,
             error_rows_writer=error_rows_writer,
             check_granularity=check_granularity,
             **kwargs,
         )
 
-    return hand_wired(dg.build_asset_context())  # pyrefly: ignore[bad-return]
+    return hand_wired(dg.build_asset_context())  # ty: ignore[invalid-return-type]
 
 
 def records(value: dg.MetadataValue[Any]) -> list[dict[str, Any]]:

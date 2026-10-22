@@ -1,0 +1,8 @@
+# CI's `uv sync --locked` does not install the demo, so ty reads the demo's modules from
+# `demo/src`. CI then type-checks the demo without installing its webserver.
+[environment]
+extra-paths = ["demo/src"]
+
+# A rule that ty adds at the warning level fails the hook, as an error does.
+[terminal]
+error-on-warning = true

@@ -256,7 +256,7 @@ def build_collection_checks(
             )
 
     # Dagster reads each input's name and type from the signature, so build one from the members.
-    _results.__signature__ = inspect.Signature([  # pyrefly: ignore[missing-attribute]
+    _results.__signature__ = inspect.Signature([  # ty: ignore[unresolved-attribute]
         inspect.Parameter(
             "context",
             inspect.Parameter.POSITIONAL_OR_KEYWORD,

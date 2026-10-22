@@ -55,11 +55,12 @@ dev = [
   "dagster-duckdb-polars>=0.29.6",
   # An older bound, because `dagster-duckdb` already requires it. The tests import it directly.
   "duckdb>=1.1",
-  "prek>=0.5.3",
-  "pyrefly>=1.3.1",
-  "pytest>=9.1.1",
-  "ruff>=0.16.8",
-  "rumdl>=0.2.75",
+  # The tools have no lower bound, because `uv.lock` pins each one and an upgrade moves it to the latest release.
+  "prek",
+  "pytest",
+  "ruff",
+  "rumdl",
+  "ty",
 ]
 # Not in `dev`, so the test and lint jobs and a contributor running pytest skip the docs
 # packages. This group omits `ipykernel`, because `great-docs` requires it through `jupyter`.
