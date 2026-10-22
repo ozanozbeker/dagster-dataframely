@@ -134,7 +134,7 @@ class TestContextParameter:
 
         @dd.asset(OrdersSchema, name="orders", partitions_def=_DAYS)
         # Unannotated, the only form that works with `from __future__ import annotations` in the user's module.
-        def orders(context) -> pl.DataFrame:
+        def orders(context) -> pl.DataFrame:  # noqa: ANN001
             seen["partition"] = context.partition_key
             return clean_orders()
 

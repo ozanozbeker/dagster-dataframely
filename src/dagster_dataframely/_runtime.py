@@ -5,6 +5,7 @@ Whether the run writes the table depends on both the valid and the invalid rows,
 """
 
 from collections.abc import Iterator, Mapping
+from typing import cast
 
 import dagster as dg
 import dataframely as dy
@@ -82,7 +83,8 @@ def _unpack_return(
     # The default `value` is a sentinel, not `None`; `tests/test_upstream_characterization.py` pins it.
     if not isinstance(returned.value, (pl.DataFrame, pl.LazyFrame)):
         raise MaterializeResultValueError(asset)
-    return returned.value, returned
+    # ty narrows `returned` to include a class that subclasses both a frame and `MaterializeResult`.
+    return returned.value, cast("ReturnedResult", returned)
 
 
 def _add_address(
@@ -205,7 +207,8 @@ def stream_results(  # noqa: PLR0913 - hand-wiring passes all of these
     ```
     """
     validate_namespace(schema)
-    asset_key: dg.AssetKey = context.asset_key
+    # ty reads `Unknown` through Dagster's `_copy_docs_from_op_execution_context` decorator.
+    asset_key = cast("dg.AssetKey", context.asset_key)
     frame, returned_result = _unpack_return(returned, asset_key.to_user_string())
     # Resolved before anything is written, so a malformed environment variable fails every run.
     emit_statistics: bool = STATISTICS.resolve(statistics)

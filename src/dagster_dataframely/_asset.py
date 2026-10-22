@@ -7,7 +7,7 @@ import functools
 import inspect
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from collections.abc import Set as AbstractSet
-from typing import Any
+from typing import Any, cast
 
 import dagster as dg
 import dataframely as dy
@@ -243,8 +243,8 @@ def asset(  # noqa: PLR0913 - forwards `@dg.asset`'s parameters  # numpydoc igno
     }
 
     def decorate(fn: DecoratedFn) -> dg.AssetsDefinition:
-        asset_name: str | None = name or getattr(fn, "__name__", None)
-        if asset_name is None:
+        asset_name = name or getattr(fn, "__name__", None)
+        if not isinstance(asset_name, str):
             msg = f"`dd.asset` reads the asset name from the decorated callable's `__name__`, and a `{type(fn).__name__}` has none. Pass `name=` to set it."
             raise TypeError(msg)
         prefix: list[str] = []
@@ -306,7 +306,8 @@ def asset(  # noqa: PLR0913 - forwards `@dg.asset`'s parameters  # numpydoc igno
                 ]
             )
 
-        return dg.asset(
+        # ty reads `Unknown`, because `**forwarded` is a `dict[str, Any]` that matches no single `dg.asset` overload.
+        assets_def = dg.asset(
             name=asset_name,
             key_prefix=prefix or None,
             output_required=False,
@@ -332,5 +333,6 @@ def asset(  # noqa: PLR0913 - forwards `@dg.asset`'s parameters  # numpydoc igno
             ),
             **forwarded,
         )(compute)
+        return cast("dg.AssetsDefinition", assets_def)
 
     return decorate

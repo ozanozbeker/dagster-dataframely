@@ -8,6 +8,7 @@ import copy
 from collections.abc import Callable, Mapping, Sequence
 from collections.abc import Set as AbstractSet
 from pathlib import Path
+from typing import cast
 
 import dagster as dg
 import dataframely as dy
@@ -182,7 +183,7 @@ def _get_executable_keys(context: dg.AssetExecutionContext) -> AbstractSet[dg.As
     except CheckError:
         return context.job_def.asset_layer.asset_graph.executable_asset_keys
     except DagsterInvalidPropertyError:
-        return frozenset()
+        return frozenset[dg.AssetKey]()
 
 
 def validate_error_rows_key(
@@ -385,7 +386,8 @@ def build_io_manager_writer(
     handle = StepOutputHandle(
         step.step.key, context.output_for_asset_key(context.asset_key)
     )
-    original: dg.OutputContext = step.get_output_context(handle)
+    # ty reads `Unknown` through Dagster's `_copy_docs_from_op_execution_context` decorator.
+    original = cast("dg.OutputContext", step.get_output_context(handle))
     if error_rows_io_manager_key is None:
         manager = step.get_io_manager(handle)
         resource_config = original.resource_config

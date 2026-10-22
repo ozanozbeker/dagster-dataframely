@@ -6,7 +6,7 @@ So it is in its own public module, like `pl.testing` and `dy.testing`.
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Self
+from typing import Self, cast
 
 import dagster as dg
 import polars as pl
@@ -100,7 +100,8 @@ class DirectInvocationResult:
                 if materialization is not None:
                     problem = "that yielded a second `MaterializeResult`"
                     raise TypeError(_wrong_argument_message(called, problem))
-                materialization = value
+                # `called` is an `Iterable` of unknown items, so ty cannot read the frame type.
+                materialization = cast("dg.MaterializeResult[pl.DataFrame]", value)
             elif (
                 isinstance(value, dg.AssetCheckResult) and value.check_name is not None
             ):

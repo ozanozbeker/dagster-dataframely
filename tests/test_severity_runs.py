@@ -101,7 +101,7 @@ def _drained(
 
 
 def _table(yielded: Yielded) -> pl.DataFrame | None:
-    tables = [r.value for r in yielded if isinstance(r, dg.MaterializeResult)]
+    tables = [r.value for r in yielded if not isinstance(r, dg.AssetCheckResult)]
     return tables[0] if tables else None
 
 

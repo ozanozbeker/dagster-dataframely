@@ -41,7 +41,10 @@ classmethod-decorators = ["dataframely.rule"]
 ]
 
 "**/tests/**/*.py" = [
-  "ANN",  # flake8-annotations > ALL
+  # Not `ANN001`, because ty does not report an unannotated parameter.
+  "ANN201",  # flake8-annotations > missing-return-type-undocumented-public-function
+  "ANN202",  # flake8-annotations > missing-return-type-private-function
+  "ANN401",  # flake8-annotations > any-type
   "ARG001",  # flake8-unused-arguments > unused-function-argument
   "D",  # pydocstyle > ALL
   "FBT001",  # flake8-boolean-trap > boolean-type-hint-positional-argument

@@ -668,7 +668,9 @@ class TestCheckSpecs:
 
 def _catalog(asset: dg.AssetsDefinition, key: dg.AssetKey) -> dg.TableSchema:
     """Return the table schema that fills the Columns tab."""
-    return asset.metadata_by_key[key][_COLUMN_SCHEMA_KEY]
+    catalog = asset.metadata_by_key[key][_COLUMN_SCHEMA_KEY]
+    assert isinstance(catalog, dg.TableSchema)
+    return catalog
 
 
 def _columns_of(
