@@ -1,6 +1,7 @@
 """Definition-time behaviour of `dd.asset`, read from the `AssetsDefinition` it returns without running anything."""
 
 import datetime as dt
+import functools
 import inspect
 import re
 import subprocess
@@ -1007,6 +1008,18 @@ class TestDefinitionTimeErrors:
                 return pl.DataFrame()
 
         assert not isinstance(raised.value, DagsterDataframelyError)
+
+    def test_a_callable_without_a_name_raises_unless_name_is_set(self):
+        def orders() -> pl.DataFrame:
+            return pl.DataFrame()
+
+        with pytest.raises(
+            TypeError, match=re.escape("a `partial` has none. Pass `name=`")
+        ):
+            dd.asset(OrdersSchema)(functools.partial(orders))
+
+        named = dd.asset(OrdersSchema, name="orders")(functools.partial(orders))
+        assert named.key == dg.AssetKey("orders")
 
     def test_a_granularity_outside_the_allowed_values_raises_at_definition_time(self):
         # Typed `Any`, because a type checker rejects the literal.

@@ -163,6 +163,8 @@ def asset(  # noqa: PLR0913 - forwards `@dg.asset`'s parameters  # numpydoc igno
         The schema declares a severity this package cannot read.
     InvalidSettingError
         A setting's argument or environment variable has a value the setting does not allow.
+    TypeError
+        The decorated callable has no `__name__`, such as a `functools.partial`, and `name` is not set.
 
     Examples
     --------
@@ -241,7 +243,10 @@ def asset(  # noqa: PLR0913 - forwards `@dg.asset`'s parameters  # numpydoc igno
     }
 
     def decorate(fn: DecoratedFn) -> dg.AssetsDefinition:
-        asset_name: str = name or fn.__name__  # ty: ignore[unresolved-attribute]
+        asset_name: str | None = name or getattr(fn, "__name__", None)
+        if asset_name is None:
+            msg = f"`dd.asset` reads the asset name from the decorated callable's `__name__`, and a `{type(fn).__name__}` has none. Pass `name=` to set it."
+            raise TypeError(msg)
         prefix: list[str] = []
         if key_prefix is not None:
             prefix = [key_prefix] if isinstance(key_prefix, str) else list(key_prefix)
